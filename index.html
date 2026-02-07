@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tannu 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  height: 100vh;
+  background: linear-gradient(180deg, #ffb7c5, #ffd6e0);
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym49.cur'), auto;
+}
+
+/* 🌹 Falling roses */
+.rose {
+  position: fixed;
+  top: -10%;
+  font-size: 1.6rem;
+  animation: fall linear infinite;
+  opacity: 0.85;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* 📱 Instagram Story Frame */
+.story {
+  max-width: 420px;
+  height: 100vh;
+  margin: auto;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+}
+
+/* 💖 Card */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.94);
+  border-radius: 30px;
+  padding: 26px;
+  text-align: center;
+  width: 100%;
+  box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #e63946;
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+/* ⌨️ Typing */
+.typing {
+  font-size: 1rem;
+  color: #444;
+  min-height: 130px;
+  white-space: pre-line;
+  border-right: 2px solid #e63946;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* 🖼️ Photos */
+.photos {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.photos img,
+.photos video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* 🌹 Tap to Reveal */
+.reveal {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.97);
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  cursor: pointer;
+  transition: opacity 0.7s ease;
+}
+
+.reveal.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reveal .rose-big {
+  font-size: 5rem;
+  animation: pulse 2s infinite;
+}
+
+.reveal p {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+/* 🌹 Footer */
+.footer {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 Music -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2023/03/27/audio_74b8c0c53f.mp3" type="audio/mp3">
+</audio>
+
+<div class="story">
+  <div class="card">
+
+    <!-- 🌹 TAP TO REVEAL -->
+    <div class="reveal" onclick="revealRose()">
+      <div class="rose-big">🌹</div>
+      <p>Tap to reveal</p>
+    </div>
+
+    <h1>Happy Rose Day, Tannu 🌹</h1>
+    <div class="subtitle">A rose, a feeling, a little piece of my heart</div>
+
+    <div class="typing" id="typing"></div>
+
+    <div class="photos">
+      <video autoplay loop muted playsinline>
+            <source src="Snapchat-1498089642.mp4" type="video/mp4"></video>
+      <img src="Flowers_1719217852088.png">
+      <img src="IMG-20241205-WA0001.jpg">
+      <video autoplay loop muted playsinline>
+            <source src="Snapchat-383211337.mp4" type="video/mp4"></video>
+      <img src="WhatsApp Image 2026-01-28 at 12.08.10 AM.jpeg">
+      <img src="IMG-20241123-WA0000.jpg">
+    </div>
+
+    <div class="footer">
+      One rose. One feeling. Always you.
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* 🌹 Falling Roses */
+function createRose() {
+  const r = document.createElement('div');
+  r.className = 'rose';
+  r.innerHTML = '🌹';
+  r.style.left = Math.random() * 100 + 'vw';
+  r.style.animationDuration = Math.random() * 3 + 4 + 's';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 7000);
+}
+setInterval(createRose, 350);
+
+/* 💌 Typing Letter */
+const text =
+"Tannu,\n\n" +
+"Some people give roses because it’s Rose Day.\n" +
+"I give you one because my heart learned your name.\n\n" +
+"You are softness in a loud world,\n" +
+"warmth on days I don’t say much,\n" +
+"and the reason this rose feels alive.\n\n" +
+"Today, it’s just a flower.\n" +
+"But in it is all my affection for you 🌹";
+
+let i = 0;
+const speed = 40;
+const typingDiv = document.getElementById("typing");
+
+function startTyping() {
+  if (i < text.length) {
+    typingDiv.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(startTyping, speed);
+  }
+}
+
+function revealRose() {
+  document.querySelector('.reveal').classList.add('hidden');
+  playMusicSmoothly();
+  startTyping();
+}
+const music = document.getElementById("bgMusic");
+music.volume = 0;
+
+function playMusicSmoothly() {
+  music.play().catch(() => {});
+  let vol = 0;
+  const fade = setInterval(() => {
+    if (vol < 0.35) {
+      vol += 0.02;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 120);
+}
+</script>
+
+</body>
+</html>
